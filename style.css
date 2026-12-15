@@ -1,0 +1,324 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    position: relative;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(180deg, rgb(63, 43, 150) 5%, rgb(168, 192, 255) 95%);
+    overflow-x: hidden;
+    padding: 10px;
+    padding-bottom: 220px; 
+}
+
+.card {
+    width: 100%;
+    max-width: 100%;
+    min-height: 280px;
+    position: relative;
+    text-align: center;
+    border-radius: 20px;
+    background-color: aliceblue;
+    margin: 20px auto;
+    padding: 10px 0;
+}
+
+.btn {
+    font-size: 16px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, rgb(214, 109, 117) 5%, rgb(237, 170, 158) 95%);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0px 5px 15px rgba(196, 30, 58, 0.3);
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.message {
+    font-size: 18px;
+    padding: 0 15px;
+    line-height: 1.4;
+}
+
+h1 {
+    font-size: 22px;
+    color: crimson;
+    margin-bottom: 25px;
+    padding-top: 15px;
+}
+
+.lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: space-around;
+    gap: 5px;
+    padding: 0 5px;
+    z-index: 2;
+}
+
+.light {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    animation: blink 1s infinite alternate;
+}
+
+.light:nth-child(n+9) {
+    display: none; 
+}
+
+.light:nth-child(1) {background: #ff0000; animation-delay: 0s;}
+.light:nth-child(2) {background: #00ff00; animation-delay: 0.2s;}
+.light:nth-child(3) {background: #ffff00; animation-delay: 0.5s;}
+.light:nth-child(4) {background: #ff00ff; animation-delay: 0.7s;}
+.light:nth-child(5) {background: #1e00ff; animation-delay: 0.8s;}
+.light:nth-child(6) {background: #55ff00; animation-delay: 0.7s;}
+.light:nth-child(7) {background: #ff00d4; animation-delay: 0.6s;}
+.light:nth-child(8) {background: #ffb300; animation-delay: 0.8s;}
+.light:nth-child(9) {background: #00ffff; animation-delay: 0.8s;}
+.light:nth-child(10) {background: #8800ff; animation-delay: 0.8s;}
+.light:nth-child(11) {background: #00ff37; animation-delay: 0.8s;}
+.light:nth-child(12) {background: #ff0090; animation-delay: 0.8s;}
+.light:nth-child(13) {background: #ff3700; animation-delay: 0.8s;}
+.light:nth-child(14) {background: #ffb300; animation-delay: 0.8s;}
+
+@keyframes blink {
+    from {opacity: 0.3; transform: scale(0.8);}
+    to {opacity: 1; transform: scale(1.2);}
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh) translateX(0); }
+    100% { transform: translateY(110vh) translateX(20px); }
+}
+
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 1.2em;
+    animation: fall linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hidden-message {
+    display: none;
+    font-size: 18px;
+    padding: 15px;
+    color: #333;
+}
+
+.side-menu {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    transform: none;
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 20px 20px 0 0;
+    padding: 12px 10px;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    min-width: auto;
+    width: 100%;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.menu-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: #3f2b96;
+    margin-bottom: 10px;
+    text-align: center;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #a8c0ff;
+}
+
+.menu-item {
+    display: inline-block;
+    width: auto;
+    padding: 8px 12px;
+    margin: 4px;
+    background: linear-gradient(90deg, #f0f0f0 0%, #ffffff 100%);
+    border: 2px solid #a8c0ff;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    text-align: center;
+    transition: all 0.3s ease;
+    color: #333;
+}
+
+.menu-item:hover {
+    background: linear-gradient(90deg, #a8c0ff 0%, #3f2b96 100%);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.menu-item.active {
+    background: linear-gradient(90deg, rgb(214, 109, 117) 5%, rgb(237, 170, 158) 95%);
+    color: white;
+    border-color: rgb(214, 109, 117);
+    font-weight: bold;
+}
+
+.color-picker {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 5px 0;
+    flex-wrap: wrap;
+}
+
+.color-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+    padding: 0;
+}
+
+.color-btn:hover { transform: scale(1.15); }
+.color-btn.active { border: 3px solid #3f2b96; transform: scale(1.1); }
+
+
+@media (min-width: 600px) {
+    body {
+        padding: 20px;
+        padding-bottom: 30px;
+    }
+    
+    .card {
+        max-width: 500px;
+        margin: 40px auto;
+    }
+    
+    h1 {
+        font-size: 28px;
+        margin-bottom: 35px;
+    }
+    
+    .message {
+        font-size: 22px;
+        padding: 0 20px;
+    }
+    
+    .btn {
+        font-size: 18px;
+        margin-top: 40px;
+    }
+    
+    .lights {
+        height: 80px;
+        gap: 20px;
+    }
+    
+    .light {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .light:nth-child(n+9) {
+        display: block; 
+    }
+    
+    .side-menu {
+        position: fixed;
+        left: 10px;
+        right: auto;
+        bottom: auto;
+        top: 50%;
+        transform: translateY(-50%);
+        border-radius: 15px;
+        width: auto;
+        min-width: 160px;
+        max-height: none;
+        padding: 15px;
+    }
+    
+    .menu-item {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+    
+    .menu-item:hover {
+        transform: translateX(5px);
+    }
+    
+    .card {
+        margin-left: 190px; 
+        margin-right: 20px;
+    }
+}
+
+
+@media (min-width: 1024px) {
+    body {
+        padding: 30px;
+    }
+    
+    .card {
+        margin: 80px auto;
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 500px;
+    }
+    
+    h1 {
+        font-size: 30px;
+        margin-bottom: 48px;
+    }
+    
+    .message {
+        font-size: 24px;
+    }
+    
+    .lights {
+        height: 100px;
+        gap: 60px;
+    }
+    
+    .light {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .side-menu {
+        left: 20px;
+        min-width: 180px;
+        padding: 20px;
+    }
+    
+    .menu-title {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+    
+    .menu-item {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+    
+    .color-btn {
+        width: 28px;
+        height: 28px;
+    }
+}
